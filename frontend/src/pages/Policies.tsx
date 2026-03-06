@@ -19,6 +19,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { apiUrl } from "@/lib/api";
 
 const PoliciesPage = () => {
   const [search, setSearch] = useState("");
@@ -60,7 +61,7 @@ const PoliciesPage = () => {
   const fetchPolicies = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:4000/api/policies", {
+      const response = await fetch(apiUrl("/api/policies"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) {
@@ -80,7 +81,7 @@ const PoliciesPage = () => {
 
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:4000/api/policies", {
+      const response = await fetch(apiUrl("/api/policies"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -106,7 +107,7 @@ const PoliciesPage = () => {
   const handleSendReminder = async (policyId: string) => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:4000/api/policies/${policyId}/remind`, {
+      const response = await fetch(apiUrl(`/api/policies/${policyId}/remind`), {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -127,7 +128,7 @@ const PoliciesPage = () => {
     if (!confirm("Are you sure you want to delete this policy?")) return;
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:4000/api/policies/${policyId}`, {
+      const response = await fetch(apiUrl(`/api/policies/${policyId}`), {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

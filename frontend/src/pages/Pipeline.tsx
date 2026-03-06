@@ -19,6 +19,7 @@ import {
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { apiUrl } from "@/lib/api";
 
 const PipelinePage = () => {
   const [deals, setDeals] = useState<any[]>([]);
@@ -47,7 +48,7 @@ const PipelinePage = () => {
   const fetchDeals = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:4000/api/deals", {
+      const response = await fetch(apiUrl("/api/deals"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) {
@@ -67,7 +68,7 @@ const PipelinePage = () => {
 
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:4000/api/deals", {
+      const response = await fetch(apiUrl("/api/deals"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -93,7 +94,7 @@ const PipelinePage = () => {
   const handleMoveStage = async (dealId: string, newStage: string) => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:4000/api/deals/${dealId}`, {
+      const response = await fetch(apiUrl(`/api/deals/${dealId}`), {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { apiUrl } from "@/lib/api";
 
 const DocumentsPage = () => {
   const [documents, setDocuments] = useState<any[]>([]);
@@ -46,7 +47,7 @@ const DocumentsPage = () => {
 
   const fetchDocuments = async () => {
     try {
-      const response = await fetch("http://localhost:4000/api/documents", {
+      const response = await fetch(apiUrl("/api/documents"), {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -68,7 +69,7 @@ const DocumentsPage = () => {
     const formData = new FormData();
     formData.append("file", file);
 
-    const response = await fetch("http://localhost:4000/api/documents/upload", {
+    const response = await fetch(apiUrl("/api/documents/upload"), {
       method: "POST",
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -111,7 +112,7 @@ const DocumentsPage = () => {
         return;
       }
 
-      const response = await fetch("http://localhost:4000/api/documents", {
+      const response = await fetch(apiUrl("/api/documents"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -152,7 +153,7 @@ const DocumentsPage = () => {
 
   const handleDeleteDocument = async (docId: string) => {
     try {
-      const response = await fetch(`http://localhost:4000/api/documents/${docId}`, {
+      const response = await fetch(apiUrl(`/api/documents/${docId}`), {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,

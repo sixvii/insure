@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexts/AuthContext";
 import { Package, Pencil, Trash2, Plus, Shield, Briefcase, TrendingUp, Calculator } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 type ProductType = "Life" | "Auto" | "Health" | "Business" | "Workers Comp";
 
@@ -76,7 +77,7 @@ const ProductsPage = () => {
     try {
       setLoading(true);
       const headers = { Authorization: `Bearer ${token}` };
-      const response = await fetch("http://localhost:4000/api/products", { headers });
+      const response = await fetch(apiUrl("/api/products"), { headers });
       if (response.ok) {
         setProducts(await response.json());
       }
@@ -99,7 +100,7 @@ const ProductsPage = () => {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       };
-      const response = await fetch("http://localhost:4000/api/products", {
+      const response = await fetch(apiUrl("/api/products"), {
         method: "POST",
         headers,
         body: JSON.stringify(newProduct),
@@ -133,7 +134,7 @@ const ProductsPage = () => {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       };
-      const response = await fetch(`http://localhost:4000/api/products/${editingProduct._id}`, {
+      const response = await fetch(apiUrl(`/api/products/${editingProduct._id}`), {
         method: "PUT",
         headers,
         body: JSON.stringify(editingProduct),
@@ -153,7 +154,7 @@ const ProductsPage = () => {
     if (!confirm("Are you sure you want to delete this product?")) return;
     try {
       const headers = { Authorization: `Bearer ${token}` };
-      const response = await fetch(`http://localhost:4000/api/products/${id}`, {
+      const response = await fetch(apiUrl(`/api/products/${id}`), {
         method: "DELETE",
         headers,
       });

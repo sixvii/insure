@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexts/AuthContext";
 import { Building2, Pencil, Trash2, Plus } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 interface Carrier {
   _id: string;
@@ -47,7 +48,7 @@ const CarriersPage = () => {
     try {
       setLoading(true);
       const headers = { Authorization: `Bearer ${token}` };
-      const response = await fetch("http://localhost:4000/api/carriers", { headers });
+      const response = await fetch(apiUrl("/api/carriers"), { headers });
       if (response.ok) {
         setCarriers(await response.json());
       }
@@ -70,7 +71,7 @@ const CarriersPage = () => {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       };
-      const response = await fetch("http://localhost:4000/api/carriers", {
+      const response = await fetch(apiUrl("/api/carriers"), {
         method: "POST",
         headers,
         body: JSON.stringify(newCarrier),
@@ -103,7 +104,7 @@ const CarriersPage = () => {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       };
-      const response = await fetch(`http://localhost:4000/api/carriers/${editingCarrier._id}`, {
+      const response = await fetch(apiUrl(`/api/carriers/${editingCarrier._id}`), {
         method: "PUT",
         headers,
         body: JSON.stringify(editingCarrier),
@@ -123,7 +124,7 @@ const CarriersPage = () => {
     if (!confirm("Are you sure you want to delete this carrier?")) return;
     try {
       const headers = { Authorization: `Bearer ${token}` };
-      const response = await fetch(`http://localhost:4000/api/carriers/${id}`, {
+      const response = await fetch(apiUrl(`/api/carriers/${id}`), {
         method: "DELETE",
         headers,
       });

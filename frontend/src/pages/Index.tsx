@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import { AppLayout } from "@/components/AppLayout";
 import { useAuth } from "@/contexts/AuthContext";
+import { apiUrl } from "@/lib/api";
 
 // Agent Dashboard Component
 const formatCompactCurrency = (value: number) => {
@@ -625,7 +626,7 @@ const AdminDashboard = () => {
     const fetchSystemStats = async () => {
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch("http://localhost:4000/api/system/stats", {
+        const response = await fetch(apiUrl("/api/system/stats"), {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (response.ok) {
@@ -645,7 +646,7 @@ const AdminDashboard = () => {
     const fetchSecurityEvents = async () => {
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch("http://localhost:4000/api/security/events", {
+        const response = await fetch(apiUrl("/api/security/events"), {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (response.ok) {
@@ -811,10 +812,10 @@ const Index = () => {
       setIsAgentLoading(true);
       try {
         const [clientsRes, dealsRes, appointmentsRes, policiesRes] = await Promise.all([
-          fetch("http://localhost:4000/api/clients", { headers }),
-          fetch("http://localhost:4000/api/deals", { headers }),
-          fetch("http://localhost:4000/api/appointments", { headers }),
-          fetch("http://localhost:4000/api/policies", { headers }),
+          fetch(apiUrl("/api/clients"), { headers }),
+          fetch(apiUrl("/api/deals"), { headers }),
+          fetch(apiUrl("/api/appointments"), { headers }),
+          fetch(apiUrl("/api/policies"), { headers }),
         ]);
 
         if (clientsRes.ok) {
@@ -842,7 +843,7 @@ const Index = () => {
   const handleMoveStage = async (dealId: string, newStage: string) => {
     if (!token) return;
     try {
-      const response = await fetch(`http://localhost:4000/api/deals/${dealId}`, {
+      const response = await fetch(apiUrl(`/api/deals/${dealId}`), {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

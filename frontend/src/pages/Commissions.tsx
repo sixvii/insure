@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { apiUrl } from "@/lib/api";
 
 const CommissionsPage = () => {
   const [commissions, setCommissions] = useState<any[]>([]);
@@ -65,7 +66,7 @@ const CommissionsPage = () => {
   const fetchCommissions = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:4000/api/commissions", {
+      const response = await fetch(apiUrl("/api/commissions"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) {
@@ -80,7 +81,7 @@ const CommissionsPage = () => {
   const fetchStats = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:4000/api/commissions/stats", {
+      const response = await fetch(apiUrl("/api/commissions/stats"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) {
@@ -100,7 +101,7 @@ const CommissionsPage = () => {
 
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:4000/api/commissions", {
+      const response = await fetch(apiUrl("/api/commissions"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { EmptyState } from "@/components/EmptyState";
 import { Search, User, Building2, Mail, Phone, UserX } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 const ClientsPage = () => {
   const [search, setSearch] = useState("");
@@ -17,7 +18,7 @@ const ClientsPage = () => {
     const fetchClients = async () => {
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch("http://localhost:4000/api/clients", {
+        const response = await fetch(apiUrl("/api/clients"), {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (response.ok) {

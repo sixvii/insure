@@ -30,9 +30,9 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex flex-col lg:flex-row">
       {/* Left Side - Login Form */}
-      <div className="w-[30%] bg-white flex items-center justify-center p-8">
+      <div className="w-full bg-white flex items-center justify-center p-6 sm:p-8 lg:w-[30%]">
         <div className="w-full max-w-md">
           <div className="flex items-center justify-center mb-8 p-6 border-2 border-border rounded-2xl">
             <img src="/logo.png" alt="Logo" className="h-16 w-auto invert" />
@@ -114,7 +114,7 @@ export default function Login() {
 
       {/* Right Side - Hero Image */}
       <div
-        className="w-[70%] bg-cover bg-center bg-no-repeat relative"
+        className="hidden lg:block lg:w-[70%] bg-cover bg-center bg-no-repeat relative"
         style={{ backgroundImage: "url('/insurance.jpg')" }}
       >
         <div className="absolute inset-0 bg-[#7F7F7F]/40 flex pt-10 px-12 flex flex-col">

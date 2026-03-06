@@ -12,6 +12,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
+import { apiUrl } from "@/lib/api";
 
 export default function AdminPanelPage() {
   const { user } = useAuth();
@@ -60,14 +61,13 @@ export default function AdminPanelPage() {
   };
 
   useEffect(() => {
-    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
     const load = async () => {
       try {
         const [usersRes, eventsRes, settingsRes, systemRes] = await Promise.all([
-          fetch(`${apiBase}/api/users`),
-          fetch(`${apiBase}/api/security/events`),
-          fetch(`${apiBase}/api/security/settings`),
-          fetch(`${apiBase}/api/system/settings`),
+          fetch(apiUrl("/api/users")),
+          fetch(apiUrl("/api/security/events")),
+          fetch(apiUrl("/api/security/settings")),
+          fetch(apiUrl("/api/system/settings")),
         ]);
 
         if (!usersRes.ok || !eventsRes.ok || !settingsRes.ok || !systemRes.ok) {
@@ -99,8 +99,7 @@ export default function AdminPanelPage() {
 
   const handleRoleChange = async (userId: string, newRole: string) => {
     try {
-      const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
-      const response = await fetch(`${apiBase}/api/users/${userId}/role`, {
+      const response = await fetch(apiUrl(`/api/users/${userId}/role`), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ role: newRole }),
@@ -124,8 +123,7 @@ export default function AdminPanelPage() {
 
   const handleUserStatus = async (userId: string, status: string) => {
     try {
-      const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
-      const response = await fetch(`${apiBase}/api/users/${userId}/status`, {
+      const response = await fetch(apiUrl(`/api/users/${userId}/status`), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status }),
@@ -157,8 +155,7 @@ export default function AdminPanelPage() {
       return;
     }
     try {
-      const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
-      const response = await fetch(`${apiBase}/api/users`, {
+      const response = await fetch(apiUrl("/api/users"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newUser),
@@ -474,8 +471,7 @@ export default function AdminPanelPage() {
               <Button
                 onClick={async () => {
                   try {
-                    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
-                    const response = await fetch(`${apiBase}/api/system/settings`, {
+                    const response = await fetch(apiUrl("/api/system/settings"), {
                       method: "PUT",
                       headers: { "Content-Type": "application/json" },
                       body: JSON.stringify(systemSettings),
@@ -512,8 +508,7 @@ export default function AdminPanelPage() {
                 className="w-full justify-start"
                 onClick={async () => {
                   try {
-                    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
-                    const response = await fetch(`${apiBase}/api/system/maintenance/backup`, {
+                    const response = await fetch(apiUrl("/api/system/maintenance/backup"), {
                       method: "POST",
                     });
 
@@ -537,8 +532,7 @@ export default function AdminPanelPage() {
                 variant="outline"
                 className="w-full justify-start"
                 onClick={() => {
-                  const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
-                  window.open(`${apiBase}/api/system/maintenance/logs`, "_blank");
+                  window.open(apiUrl("/api/system/maintenance/logs"), "_blank");
                 }}
               >
                 <FileText className="mr-2 h-4 w-4" />
@@ -549,8 +543,7 @@ export default function AdminPanelPage() {
                 className="w-full justify-start"
                 onClick={async () => {
                   try {
-                    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
-                    const response = await fetch(`${apiBase}/api/system/maintenance/clear-cache`, {
+                    const response = await fetch(apiUrl("/api/system/maintenance/clear-cache"), {
                       method: "POST",
                     });
 
@@ -618,8 +611,7 @@ export default function AdminPanelPage() {
                 <Button
                   onClick={async () => {
                     try {
-                      const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
-                      const response = await fetch(`${apiBase}/api/security/settings`, {
+                      const response = await fetch(apiUrl("/api/security/settings"), {
                         method: "PUT",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(securitySettings),

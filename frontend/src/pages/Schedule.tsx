@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { apiUrl } from "@/lib/api";
 
 interface Appointment {
   _id: string;
@@ -98,7 +99,7 @@ const SchedulePage = () => {
   const fetchAppointments = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:4000/api/appointments", {
+      const response = await fetch(apiUrl("/api/appointments"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) {
@@ -118,7 +119,7 @@ const SchedulePage = () => {
 
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:4000/api/appointments", {
+      const response = await fetch(apiUrl("/api/appointments"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

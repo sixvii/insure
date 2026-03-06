@@ -6,6 +6,7 @@ import { BarChart, Bar, PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Cart
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { TrendingUp, Users, DollarSign, Briefcase } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 interface Analytics {
   clients: { total: number; active: number };
@@ -50,11 +51,11 @@ const ReportsPage = () => {
       const headers = { Authorization: `Bearer ${token}` };
 
       const [analyticsRes, dealsRes, policiesRes, trendRes, clientsRes] = await Promise.all([
-        fetch("http://localhost:4000/api/reports/analytics", { headers }),
-        fetch("http://localhost:4000/api/reports/deals-by-stage", { headers }),
-        fetch("http://localhost:4000/api/reports/policies-by-type", { headers }),
-        fetch("http://localhost:4000/api/reports/commission-trend", { headers }),
-        fetch("http://localhost:4000/api/reports/top-clients", { headers }),
+        fetch(apiUrl("/api/reports/analytics"), { headers }),
+        fetch(apiUrl("/api/reports/deals-by-stage"), { headers }),
+        fetch(apiUrl("/api/reports/policies-by-type"), { headers }),
+        fetch(apiUrl("/api/reports/commission-trend"), { headers }),
+        fetch(apiUrl("/api/reports/top-clients"), { headers }),
       ]);
 
       if (!analyticsRes.ok && analyticsRes.status === 401) {

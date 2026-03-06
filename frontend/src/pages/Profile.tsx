@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { useState, useRef, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Eye, EyeOff } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 export default function ProfilePage() {
     const { user, updateUser } = useAuth();
@@ -58,8 +59,7 @@ export default function ProfilePage() {
                 throw new Error("No user session found");
             }
 
-            const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
-            const response = await fetch(`${apiBase}/api/users/${user.id}`, {
+            const response = await fetch(apiUrl(`/api/users/${user.id}`), {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -122,7 +122,6 @@ export default function ProfilePage() {
       }
 
             try {
-                const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
                 const formData = new FormData();
                 formData.append("file", file);
 
@@ -130,7 +129,7 @@ export default function ProfilePage() {
                     throw new Error("No user session found");
                 }
 
-                const response = await fetch(`${apiBase}/api/users/${user.id}/avatar`, {
+                const response = await fetch(apiUrl(`/api/users/${user.id}/avatar`), {
                     method: "POST",
                     body: formData,
                 });

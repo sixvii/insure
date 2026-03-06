@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Search, Plus, Bell, AlertCircle, Mail, Trash2 } from "lucide-react";
+import { Search, Plus, Bell, AlertCircle, Mail, Trash2, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UserMenu } from "@/components/UserMenu";
@@ -24,7 +24,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { useToast } from "@/hooks/use-toast";
+import { apiUrl } from "@/lib/api";
+import { MobileSidebarNav } from "@/components/AppSidebar";
 
 interface Notification {
   id: string;
@@ -44,6 +47,7 @@ export function AppHeader() {
   const [unreadCount, setUnreadCount] = useState(0);
   const [loadingNotifications, setLoadingNotifications] = useState(false);
   const [newClient, setNewClient] = useState({ name: "", email: "", phone: "", type: "individual" });
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const { toast } = useToast();
 
   // Fetch notifications
@@ -54,13 +58,13 @@ export function AppHeader() {
         const token = localStorage.getItem("token");
         
         // Fetch messages
-        const messagesRes = await fetch("http://localhost:4000/api/messages", {
+        const messagesRes = await fetch(apiUrl("/api/messages"), {
           headers: { Authorization: `Bearer ${token}` },
         });
         const messages = messagesRes.ok ? await messagesRes.json() : [];
         
         // Fetch security events
-        const eventsRes = await fetch("http://localhost:4000/api/security/events", {
+        const eventsRes = await fetch(apiUrl("/api/security/events"), {
           headers: { Authorization: `Bearer ${token}` },
         });
         const events = eventsRes.ok ? await eventsRes.json() : [];
@@ -102,7 +106,7 @@ export function AppHeader() {
     if (type === "message") {
       try {
         const token = localStorage.getItem("token");
-        await fetch(`http://localhost:4000/api/messages/${id}`, {
+        await fetch(apiUrl(`/api/messages/${id}`), {
           method: "DELETE",
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -122,7 +126,7 @@ export function AppHeader() {
 
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:4000/api/clients", {
+      const response = await fetch(apiUrl("/api/clients"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -149,19 +153,41 @@ export function AppHeader() {
 
   return (
     <>
+      <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+        <SheetContent side="left" className="w-[85vw] max-w-xs p-0">
+          <div className="border-b px-4 py-4">
+            <div className="text-[16px] font-semibold">Menu</div>
+            <div className="text-[12px] text-muted-foreground">Navigate sections</div>
+          </div>
+          <div className="px-2 py-3">
+            <MobileSidebarNav onNavigate={() => setMobileNavOpen(false)} />
+          </div>
+        </SheetContent>
+      </Sheet>
       <header className="border-b border-border bg-background sticky top-0 z-20">
-        <div className="mx-auto flex w-full max-w-[1450px] items-center justify-between gap-6 px-6 py-4">
-          <img src="/logo.png" alt="Logo" className="h-10 w-auto invert" />
-          <div className="relative w-full max-w-md">
+        <div className="mx-auto flex w-full max-w-[1450px] flex-wrap items-center gap-4 px-4 py-4 sm:px-6">
+          <div className="order-1 flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="lg:hidden"
+              onClick={() => setMobileNavOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu className="h-5 w-5" />
+            </Button>
+            <img src="/logo.png" alt="Logo" className="h-10 w-auto invert" />
+          </div>
+          <div className="order-3 w-full relative lg:order-2 lg:flex-1 lg:px-6">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
               placeholder="Search clients, deals, policies..."
-              className="pl-10 bg-secondary border-0 h-10 text-[15px]"
+              className="h-10 w-full max-w-md bg-secondary border-0 pl-10 text-[15px] lg:mx-auto"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <div className="flex items-center gap-3 ml-4">
+          <div className="order-2 ml-auto flex items-center gap-3">
             <Popover open={notificationsOpen} onOpenChange={setNotificationsOpen}>
               <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon" className="relative">

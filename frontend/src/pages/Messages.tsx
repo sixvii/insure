@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { apiUrl } from "@/lib/api";
 
 const MessagesPage = () => {
   const [messages, setMessages] = useState<any[]>([]);
@@ -42,7 +43,7 @@ const MessagesPage = () => {
 
   const fetchMessages = async () => {
     try {
-      const response = await fetch("http://localhost:4000/api/messages", {
+      const response = await fetch(apiUrl("/api/messages"), {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -58,7 +59,7 @@ const MessagesPage = () => {
 
   const fetchStats = async () => {
     try {
-      const response = await fetch("http://localhost:4000/api/messages/stats", {
+      const response = await fetch(apiUrl("/api/messages/stats"), {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -84,7 +85,7 @@ const MessagesPage = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:4000/api/messages", {
+      const response = await fetch(apiUrl("/api/messages"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

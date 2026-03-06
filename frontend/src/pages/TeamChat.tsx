@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Send, User, Pencil, Check, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
+import { apiUrl } from "@/lib/api";
 
 const TeamChatPage = () => {
   const [users, setUsers] = useState<any[]>([]);
@@ -28,7 +29,7 @@ const TeamChatPage = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await fetch("http://localhost:4000/api/users", {
+      const response = await fetch(apiUrl("/api/users"), {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -47,7 +48,7 @@ const TeamChatPage = () => {
     if (!selectedUser) return;
     
     try {
-      const response = await fetch("http://localhost:4000/api/messages", {
+      const response = await fetch(apiUrl("/api/messages"), {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -90,7 +91,7 @@ const TeamChatPage = () => {
     if (!messageText.trim() || !selectedUser) return;
 
     try {
-      const response = await fetch("http://localhost:4000/api/messages", {
+      const response = await fetch(apiUrl("/api/messages"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -121,7 +122,7 @@ const TeamChatPage = () => {
     if (!editText.trim()) return;
 
     try {
-      const response = await fetch(`http://localhost:4000/api/messages/${messageId}`, {
+      const response = await fetch(apiUrl(`/api/messages/${messageId}`), {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -165,9 +166,9 @@ const TeamChatPage = () => {
         <p className="text-muted-foreground text-[15px]">Communicate with your team.</p>
       </div>
 
-      <div className="grid grid-cols-12 gap-4 h-[calc(100vh-240px)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:h-[calc(100vh-240px)]">
         {/* User List */}
-        <Card className="col-span-3 border shadow-sm">
+        <Card className="border shadow-sm lg:col-span-3">
           <CardContent className="p-4">
             <h2 className="text-[15px] font-semibold mb-4">Team Members</h2>
             <div className="space-y-2">
@@ -198,7 +199,7 @@ const TeamChatPage = () => {
         </Card>
 
         {/* Chat Area */}
-        <Card className="col-span-9 border shadow-sm flex flex-col">
+        <Card className="border shadow-sm flex flex-col lg:col-span-9">
           {selectedUser ? (
             <>
               {/* Chat Header */}
@@ -232,7 +233,7 @@ const TeamChatPage = () => {
                         key={msg._id}
                         className={`flex ${isMe ? "justify-end" : "justify-start"} group mb-3`}
                       >
-                        <div className="max-w-[70%]">
+                        <div className="max-w-[85%] sm:max-w-[70%]">
                           {!isMe && (
                             <p className="text-[12px] font-semibold mb-1 text-muted-foreground">
                               {msg.senderId.name}
